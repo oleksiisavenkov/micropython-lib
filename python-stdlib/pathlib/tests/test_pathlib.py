@@ -119,6 +119,15 @@ class TestPathlib(unittest.TestCase):
 
         path.mkdir(exist_ok=True)
 
+    def test_mkdir_parents_relative(self):
+        cwd = os.getcwd()
+        os.chdir(self.tmp_path)
+        try:
+            Path("foo/bar").mkdir(parents=True)
+            self.assertExists(self.tmp_path + "/foo/bar")
+        finally:
+            os.chdir(cwd)
+
     def test_is_dir(self):
         target = self.tmp_path
         path = Path(target)

@@ -95,12 +95,13 @@ class Path:
             segments = segments[1:]
             progressive_path = _SEP
         for segment in segments:
-            progressive_path += _SEP + segment
+            progressive_path += segment
             try:
                 os.mkdir(progressive_path)
             except OSError as e:
                 if e.errno != errno.EEXIST:
                     raise e
+            progressive_path += _SEP
 
     def is_dir(self):
         return bool(_mode_if_exists(self._path) & 0x4000)
